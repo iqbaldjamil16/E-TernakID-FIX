@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Sidebar,
@@ -93,7 +94,7 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
             </SidebarContent>
             <SidebarFooter>
               <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-                  <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-green-500">
+                  <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-green-700">
                       <Plus className="h-3 w-3 text-white" />
                   </div>
                   Tambah Ternak Baru
@@ -154,7 +155,7 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
       </SidebarContent>
        <SidebarFooter>
          <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-            <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-green-500">
+            <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-green-700">
                 <Plus className="h-3 w-3 text-white" />
             </div>
             <span className="group-data-[collapsible=icon]:hidden">Tambah Ternak Baru</span>
