@@ -12,7 +12,7 @@ import {
   SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { Leaf, Search, Loader, PlusCircle } from 'lucide-react';
 import React, { useState, useMemo } from 'react';
 import type { Livestock } from '@/lib/types';
@@ -68,10 +68,6 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
               </SidebarHeader>
             <SidebarContent>
               <SidebarMenu>
-                <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-                  <PlusCircle className="mr-2 h-4 w-4" />
-                  Tambah Ternak Baru
-                </Button>
                 <SidebarSeparator className="my-2" />
                 {isPreparingData && (
                   <div className="flex items-center justify-center p-4 text-sm text-muted-foreground">
@@ -96,6 +92,10 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
               </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
+              <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  Tambah Ternak Baru
+              </Button>
               <p className="text-xs text-muted-foreground px-2">Mode: Database Publik</p>
             </SidebarFooter>
           </div>
@@ -126,10 +126,6 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-            <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Tambah Ternak Baru
-            </Button>
             <SidebarSeparator className="my-2" />
           {isPreparingData && (
             <div className="flex items-center justify-center p-4 text-sm text-muted-foreground">
@@ -155,7 +151,11 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
         </SidebarMenu>
       </SidebarContent>
        <SidebarFooter>
-        <p className="text-xs text-muted-foreground px-2">Mode: Database Publik</p>
+         <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            <span className="group-data-[collapsible=icon]:hidden">Tambah Ternak Baru</span>
+        </Button>
+        <p className="text-xs text-muted-foreground px-2 group-data-[collapsible=icon]:hidden">Mode: Database Publik</p>
       </SidebarFooter>
     </Sidebar>
   );
