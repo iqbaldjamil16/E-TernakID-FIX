@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Sidebar,
@@ -13,7 +12,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
-import { Leaf, Search, Loader, PlusCircle } from 'lucide-react';
+import { Leaf, Search, Loader, Plus } from 'lucide-react';
 import React, { useState, useMemo } from 'react';
 import type { Livestock } from '@/lib/types';
 import { Button } from './ui/button';
@@ -93,7 +92,9 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
             </SidebarContent>
             <SidebarFooter>
               <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-                  <PlusCircle className="mr-2 h-4 w-4" />
+                  <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary">
+                      <Plus className="h-3 w-3 text-primary-foreground" />
+                  </div>
                   Tambah Ternak Baru
               </Button>
               <p className="text-xs text-muted-foreground px-2">Mode: Database Publik</p>
@@ -152,7 +153,9 @@ export default function LivestockSidebar({ animals, selectedAnimalId, onSelect, 
       </SidebarContent>
        <SidebarFooter>
          <Button variant="outline" className="w-full justify-start text-base" onClick={onAddNew}>
-            <PlusCircle className="mr-2 h-4 w-4" />
+            <div className="mr-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary">
+                <Plus className="h-3 w-3 text-primary-foreground" />
+            </div>
             <span className="group-data-[collapsible=icon]:hidden">Tambah Ternak Baru</span>
         </Button>
         <p className="text-xs text-muted-foreground px-2 group-data-[collapsible=icon]:hidden">Mode: Database Publik</p>
